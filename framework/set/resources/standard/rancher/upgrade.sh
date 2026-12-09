@@ -7,7 +7,6 @@ RANCHER_TAG_VERSION=$4
 CHART_VERSION=$5
 RANCHER_IMAGE=$6
 RANCHER_AGENT_IMAGE=${7}
-UPGRADED_MCM=${8}
 USER=$(whoami)
 INGRESS_TLS_SOURCE=""
 
@@ -63,40 +62,6 @@ setup_helm_repo() {
         helm repo add upgraded-rancher-${REPO} ${RANCHER_CHART_REPO}
     else
         helm repo add upgraded-rancher-${REPO} ${RANCHER_CHART_REPO}${REPO}
-    fi
-}
-
-upgrade_mcm_off() {
-    echo "Upgrading Rancher with MCM off"
-    if [ -n "$RANCHER_AGENT_IMAGE" ]; then
-        helm upgrade --install rancher upgraded-rancher-${REPO}/rancher --namespace cattle-system --set global.cattle.psp.enabled=false \
-                                                                                        --set hostname=${HOSTNAME} \
-                                                                                        ${VERSION} \
-                                                                                        ${RANCHER_TAG} \
-                                                                                        ${IMAGE} \
-                                                                                        --set 'extraEnv[0].name=CATTLE_AGENT_IMAGE' \
-                                                                                        --set "extraEnv[0].value=${RANCHER_AGENT_IMAGE}:${RANCHER_TAG_VERSION}" \
-                                                                                        --set 'extraEnv[1].name=RANCHER_VERSION_TYPE' \
-                                                                                        --set 'extraEnv[1].value=prime' \
-                                                                                        --set 'extraEnv[2].name=CATTLE_BASE_UI_BRAND' \
-                                                                                        --set 'extraEnv[2].value=suse' \
-                                                                                        --set 'extraEnv[3].name=CATTLE_FEATURES' \
-                                                                                        --set 'extraEnv[3].value=multi-cluster-management=false' \
-                                                                                        --set agentTLSMode=system-store \
-                                                                                        ${INGRESS_TLS_SOURCE} \
-                                                                                        --devel
-
-    else
-        helm upgrade --install rancher upgraded-rancher-${REPO}/rancher --namespace cattle-system --set global.cattle.psp.enabled=false \
-                                                                                        --set hostname=${HOSTNAME} \
-                                                                                        ${VERSION} \
-                                                                                        ${RANCHER_TAG} \
-                                                                                        ${IMAGE} \
-                                                                                        --set 'extraEnv[0].name=CATTLE_FEATURES' \
-                                                                                        --set 'extraEnv[0].value=multi-cluster-management=false' \
-                                                                                        --set agentTLSMode=system-store \
-                                                                                        ${INGRESS_TLS_SOURCE} \
-                                                                                        --devel
     fi
 }
 
@@ -186,16 +151,7 @@ if [[ $RANCHER_TAG_VERSION == *head* && $REPO != "prime-release" ]]; then
     VERSION="--version ${LATEST_CHART_VERSION}"
 fi
 
-if [ -n "$UPGRADED_MCM" ]; then
-    case "$UPGRADED_MCM" in
-        "false"|"toggledOn")
-            upgrade_mcm_off
-            ;;
-        *)
-            upgrade_default_rancher
-            ;;
-    esac
-elif [[ $REPO == "prime-release" ]]; then
+if [[ $REPO == "prime-release" ]]; then
     upgrade_prime_head_rancher
 else
     upgrade_default_rancher

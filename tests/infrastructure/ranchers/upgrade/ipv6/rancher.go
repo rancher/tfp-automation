@@ -28,7 +28,7 @@ import (
 func UpgradingIPv6Rancher(t *testing.T, provider string, cattleConfig map[string]any) error {
 	os.Getenv("CLOUD_PROVIDER_VERSION")
 
-	rancherConfig, terraformConfig, terratestConfig, _ := config.LoadTFPConfigs(cattleConfig)
+	rancherConfig, terraformConfig, terratestConfig, standaloneConfig := config.LoadTFPConfigs(cattleConfig)
 
 	if provider != "" {
 		terraformConfig.Provider = provider
@@ -52,7 +52,7 @@ func UpgradingIPv6Rancher(t *testing.T, provider string, cattleConfig map[string
 
 	standaloneTerraformOptions := framework.Setup(t, terraformConfig, terratestConfig, keypath.IPv6KeyPath)
 
-	_, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, true)
+	_, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, true)
 	require.NoError(t, err)
 
 	return nil
@@ -76,7 +76,7 @@ func UpgradeIPv6Rancher(t *testing.T, client *rancher.Client, serverNodeOne stri
 	session = session.NewSession()
 
 	standaloneTerraformOptions := framework.Setup(t, terraformConfig, terratestConfig, keypath.IPv6KeyPath)
-	client, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, true)
+	client, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, true)
 	require.NoError(t, err)
 
 	updatedCattleConfig, err := ranchersetup.UpdateRancherConfigMap(cattleConfig, client)

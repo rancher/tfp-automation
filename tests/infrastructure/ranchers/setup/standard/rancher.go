@@ -56,16 +56,9 @@ func CreateRancher(t *testing.T, provider string, cattleConfig map[string]any) e
 
 	testSession := session.NewSession()
 
-	if standaloneConfig.FeatureFlags != nil && standaloneConfig.FeatureFlags.MCM == "" {
-		_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
-		if err != nil {
-			return err
-		}
-	} else if standaloneConfig.FeatureFlags == nil {
-		_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
-		if err != nil {
-			return err
-		}
+	_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
+	if err != nil {
+		return err
 	}
 
 	return nil
@@ -104,7 +97,7 @@ func SetupRancher(t *testing.T, session *session.Session, moduleKeyPath string, 
 		infraConfig.WriteConfigToFile(os.Getenv(rancherinternal.ConfigEnvironmentKey), cattleConfig)
 	}
 
-	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, false)
+	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, false)
 	require.NoError(t, err)
 
 	if standaloneConfig.RancherTagVersion != rancherinternal.Head {
