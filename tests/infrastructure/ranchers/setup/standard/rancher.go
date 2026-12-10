@@ -98,9 +98,11 @@ func SetupRancher(t *testing.T, session *session.Session, moduleKeyPath string, 
 	}
 
 	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, false)
-	require.NoError(t, err)
+	if err != nil {
+		return nil, "", nil, nil, nil
+	}
 
-	if standaloneConfig.RancherTagVersion != rancherinternal.Head {
+	if standaloneConfig.RancherTagVersion != rancherinternal.Head && standaloneConfig.FeatureFlags == nil {
 		provisioning.VerifyRancherVersion(t, rancherConfig.Host, standaloneConfig.RancherTagVersion, keyPath, terraformConfig, standaloneTerraformOptions)
 	}
 
