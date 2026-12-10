@@ -129,6 +129,7 @@ sudo tee /etc/docker/daemon.json >/dev/null
 
 install_cert_manager() {
     echo "Installing cert manager"
+    kubectl create ns cattle-system
     kubectl apply -f https://github.com/jetstack/cert-manager/releases/download/${CERT_MANAGER_VERSION}/cert-manager.crds.yaml
     helm repo add jetstack https://charts.jetstack.io
     helm repo update

@@ -32,9 +32,9 @@ func main() {
 		logrus.Fatal("Failed to determine current file path")
 	}
 
-	packageDefaultsPath := filepath.Join(filepath.Dir(currentFilePath), defaults.DefaultFilePath)
+	packageDefaultsPath := filepath.Join(filepath.Dir(currentFilePath), "defaults", "defaults.yaml")
 
-	cattleConfig, err = defaults.LoadPackageDefaults(cattleConfig, packageDefaultsPath)
+	cattleConfig, err = defaults.LoadPackageDefaults(cattleConfig, packageDefaultsPath, "aws")
 	if err != nil {
 		logrus.Fatalf("Failed to load package defaults: %v", err)
 	}

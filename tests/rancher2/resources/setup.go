@@ -27,6 +27,7 @@ type resourcesSetup struct {
 	RancherConfig      *rancher.Config
 	TerraformConfig    *config.TerraformConfig
 	TerratestConfig    *config.TerratestConfig
+	StandaloneConfig   *config.Standalone
 	TerraformOptions   *terraform.Options
 	NodeRoles          []config.Nodepool
 	StandardToken      string
@@ -41,10 +42,10 @@ func Setup(t *testing.T) *resourcesSetup {
 
 	r.CattleConfig = shepherdConfig.LoadConfigFromFile(os.Getenv(shepherdConfig.ConfigEnvironmentKey))
 
-	r.CattleConfig, err = configDefaults.LoadPackageDefaults(r.CattleConfig, "")
+	r.CattleConfig, err = configDefaults.LoadPackageDefaults(r.CattleConfig, "", "defaults")
 	require.NoError(t, err)
 
-	r.RancherConfig, r.TerraformConfig, r.TerratestConfig, _ = config.LoadTFPConfigs(r.CattleConfig)
+	r.RancherConfig, r.TerraformConfig, r.TerratestConfig, r.StandaloneConfig = config.LoadTFPConfigs(r.CattleConfig)
 
 	testSession := session.NewSession()
 	r.Session = testSession
@@ -54,7 +55,7 @@ func Setup(t *testing.T) *resourcesSetup {
 
 	r.TerraformOptions = terraformOptions
 
-	client, err := ranchersetup.PostRancherSetup(t, r.TerraformOptions, r.RancherConfig, r.Session, r.RancherConfig.Host, keyPath, false)
+	client, err := ranchersetup.PostRancherSetup(t, r.TerraformOptions, r.RancherConfig, r.StandaloneConfig, r.Session, r.RancherConfig.Host, keyPath, false)
 	require.NoError(t, err)
 
 	r.Client = client

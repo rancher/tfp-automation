@@ -28,7 +28,7 @@ import (
 func CreateRegistryRancher(t *testing.T, provider string, cattleConfig map[string]any) error {
 	os.Getenv("CLOUD_PROVIDER_VERSION")
 
-	rancherConfig, terraformConfig, terratestConfig, _ := config.LoadTFPConfigs(cattleConfig)
+	rancherConfig, terraformConfig, terratestConfig, standaloneConfig := config.LoadTFPConfigs(cattleConfig)
 
 	var registryType string
 
@@ -48,7 +48,7 @@ func CreateRegistryRancher(t *testing.T, provider string, cattleConfig map[strin
 
 	testSession := session.NewSession()
 
-	_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
+	_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
 	if err != nil {
 		return err
 	}
@@ -76,7 +76,7 @@ func SetupRegistryRancher(t *testing.T, session *session.Session, moduleKeyPath 
 	authRegistry, unauthRegistry, globalRegistry, err := registries.CreateMainTF(t, standaloneTerraformOptions, keyPath, rancherConfig, terraformConfig.RancherTerraformConfig(), terratestConfig)
 	require.NoError(t, err)
 
-	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, false)
+	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, false)
 	require.NoError(t, err)
 
 	if standaloneConfig.RancherTagVersion != rancherinternal.Head {

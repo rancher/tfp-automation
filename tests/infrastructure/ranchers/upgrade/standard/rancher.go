@@ -38,10 +38,10 @@ func UpgradingRancher(t *testing.T, provider string, cattleConfig map[string]any
 	testSession := session.NewSession()
 
 	if standaloneConfig.FeatureFlags != nil && standaloneConfig.FeatureFlags.MCM == "" {
-		_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
+		_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
 		require.NoError(t, err)
 	} else if standaloneConfig.FeatureFlags == nil {
-		_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
+		_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
 		require.NoError(t, err)
 	}
 
@@ -55,13 +55,8 @@ func UpgradingRancher(t *testing.T, provider string, cattleConfig map[string]any
 
 	standaloneTerraformOptions := framework.Setup(t, terraformConfig, terratestConfig, keypath.StandardKeyPath)
 
-	if standaloneConfig.FeatureFlags != nil && standaloneConfig.FeatureFlags.UpgradedMCM == "" {
-		_, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, true)
-		require.NoError(t, err)
-	} else if standaloneConfig.FeatureFlags == nil {
-		_, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, true)
-		require.NoError(t, err)
-	}
+	_, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, true)
+	require.NoError(t, err)
 
 	return nil
 }
@@ -84,7 +79,7 @@ func UpgradeRancher(t *testing.T, client *rancher.Client, serverNodeOne string, 
 	session = session.NewSession()
 
 	standaloneTerraformOptions := framework.Setup(t, terraformConfig, terratestConfig, keypath.StandardKeyPath)
-	client, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, true)
+	client, err = ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, session, terraformConfig.Standalone.RancherHostname, keyPath, true)
 	require.NoError(t, err)
 
 	updatedCattleConfig, err := ranchersetup.UpdateRancherConfigMap(cattleConfig, client)

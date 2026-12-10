@@ -22,7 +22,7 @@ import (
 func CreateHostedClusterRancher(t *testing.T, provider string, cattleConfig map[string]any) error {
 	os.Getenv("CLOUD_PROVIDER_VERSION")
 
-	rancherConfig, terraformConfig, terratestConfig, _ := config.LoadTFPConfigs(cattleConfig)
+	rancherConfig, terraformConfig, terratestConfig, standaloneConfig := config.LoadTFPConfigs(cattleConfig)
 
 	if provider != "" {
 		terraformConfig.Provider = provider
@@ -42,12 +42,12 @@ func CreateHostedClusterRancher(t *testing.T, provider string, cattleConfig map[
 		require.NoError(t, err)
 	}
 
-	rancherConfig, terraformConfig, terratestConfig, _ = config.LoadTFPConfigs(cattleConfig)
+	rancherConfig, terraformConfig, terratestConfig, standaloneConfig = config.LoadTFPConfigs(cattleConfig)
 	infraConfig.WriteConfigToFile(os.Getenv(rancherinternal.ConfigEnvironmentKey), cattleConfig)
 
 	testSession := session.NewSession()
 
-	_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
+	_, err = ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, standaloneConfig, testSession, terraformConfig.Standalone.RancherHostname, keyPath, false)
 	if err != nil {
 		return err
 	}

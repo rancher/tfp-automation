@@ -43,12 +43,6 @@ func UpgradeRancher(file *os.File, newFile *hclwrite.File, rootBody *hclwrite.Bo
 		command += " \"\""
 	}
 
-	if terraformConfig.Standalone.FeatureFlags != nil && terraformConfig.Standalone.FeatureFlags.UpgradedMCM != "" {
-		command += " " + terraformConfig.Standalone.FeatureFlags.UpgradedMCM
-	} else {
-		command += " \"\""
-	}
-
 	provisionerBlockBody.SetAttributeValue(general.Inline, cty.ListVal([]cty.Value{
 		cty.StringVal("cat <<'EOF' > /tmp/upgrade.sh\n" + string(scriptContent) + "\nEOF"),
 		cty.StringVal("chmod +x /tmp/upgrade.sh"),

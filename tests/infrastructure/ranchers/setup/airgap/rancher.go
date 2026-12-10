@@ -74,7 +74,7 @@ func CreateAirgapRancher(t *testing.T, provider string, cattleConfig map[string]
 
 	testSession := session.NewSession()
 
-	client, err := ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, testSession, standaloneConfig.RancherHostname, keyPath, false)
+	client, err := ranchersetup.PostRancherSetup(t, terraformOptions, rancherConfig, standaloneConfig, testSession, standaloneConfig.RancherHostname, keyPath, false)
 	if err != nil {
 		return err
 	}
@@ -107,7 +107,7 @@ func SetupAirgapRancher(t *testing.T, session *session.Session, moduleKeyPath st
 	tunnel, err := ssh.StartBastionSSHTunnel(bastion, terraformConfig.Standalone.OSUser, sshKey, "8443", standaloneConfig.RancherHostname, "443")
 	require.NoError(t, err)
 
-	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, session, standaloneConfig.RancherHostname, keyPath, false)
+	client, err := ranchersetup.PostRancherSetup(t, standaloneTerraformOptions, rancherConfig, standaloneConfig, session, standaloneConfig.RancherHostname, keyPath, false)
 	require.NoError(t, err)
 
 	_, keyPath = rancher2.SetKeyPath(keypath.RancherKeyPath, terratestConfig.PathToRepo, "")

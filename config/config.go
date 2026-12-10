@@ -90,8 +90,7 @@ type DataDirectories struct {
 }
 
 type FeatureFlags struct {
-	MCM         string `json:"mcm,omitempty" yaml:"mcm,omitempty"`
-	UpgradedMCM string `json:"upgradedMCM,omitempty" yaml:"upgradedMCM,omitempty"`
+	MCM string `json:"mcm,omitempty" yaml:"mcm,omitempty"`
 }
 
 type Nodepool struct {
