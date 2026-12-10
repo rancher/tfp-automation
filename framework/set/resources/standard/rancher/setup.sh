@@ -136,16 +136,8 @@ install_mcm_off() {
         helm upgrade --install rancher rancher-${REPO}/rancher --namespace cattle-system --set global.cattle.psp.enabled=false \
                                                                                          --set hostname=${HOSTNAME} \
                                                                                          ${VERSION} \
-                                                                                         ${RANCHER_TAG} \
-                                                                                         ${IMAGE} \
-                                                                                         --set 'extraEnv[0].name=RANCHER_VERSION_TYPE' \
-                                                                                         --set 'extraEnv[0].value=prime' \
-                                                                                         --set 'extraEnv[1].name=CATTLE_BASE_UI_BRAND' \
-                                                                                         --set 'extraEnv[1].value=suse' \
-                                                                                         --set 'extraEnv[2].name=CATTLE_FEATURES' \
-                                                                                         --set 'extraEnv[2].value=multi-cluster-management=false' \
-                                                                                         --set 'extraEnv[3].name=CATTLE_AGENT_IMAGE' \
-                                                                                         --set "extraEnv[3].value=${RANCHER_AGENT_IMAGE}:${RANCHER_TAG_VERSION}" \
+                                                                                         --set 'extraEnv[0].name=CATTLE_FEATURES' \
+                                                                                         --set 'extraEnv[0].value=multi-cluster-management=false' \
                                                                                          --set agentTLSMode=system-store \
                                                                                          --set bootstrapPassword=${BOOTSTRAP_PASSWORD} \
                                                                                          ${INGRESS_TLS_SOURCE} \
@@ -154,8 +146,6 @@ install_mcm_off() {
         helm upgrade --install rancher rancher-${REPO}/rancher --namespace cattle-system --set global.cattle.psp.enabled=false \
                                                                                          --set hostname=${HOSTNAME} \
                                                                                          ${VERSION} \
-                                                                                         ${RANCHER_TAG} \
-                                                                                         ${IMAGE} \
                                                                                          --set 'extraEnv[0].name=CATTLE_FEATURES' \
                                                                                          --set 'extraEnv[0].value=multi-cluster-management=false' \
                                                                                          --set agentTLSMode=system-store \
