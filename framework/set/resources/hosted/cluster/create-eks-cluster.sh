@@ -4,6 +4,7 @@ RESOURCE_PREFIX=$1
 AWS_REGION=$2
 AWS_ACCESS_KEY=$3
 AWS_SECRET_KEY=$4
+EKS_VERSION=$5
 
 set -e
 
@@ -58,7 +59,7 @@ tar -xzf eksctl_$PLATFORM.tar.gz -C /tmp && rm eksctl_$PLATFORM.tar.gz
 sudo install -m 0755 /tmp/eksctl /usr/local/bin && rm /tmp/eksctl
 
 echo "Creating EKS cluster..."
-eksctl create cluster --name ${RESOURCE_PREFIX} --region ${AWS_REGION} --nodegroup-name ${RESOURCE_PREFIX}-ng \
+eksctl create cluster --name ${RESOURCE_PREFIX} --region ${AWS_REGION} --version ${EKS_VERSION} --nodegroup-name ${RESOURCE_PREFIX}-ng \
                                                                        --nodes 3 --nodes-min 3 --nodes-max 3 --managed > /dev/null 2>&1
 
 ACCOUNT_ID=$(aws sts get-caller-identity --query Account --output text)
