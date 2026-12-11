@@ -25,8 +25,8 @@ func CreateHostedCluster(file *os.File, newFile *hclwrite.File, rootBody *hclwri
 	bastionPublicIP string, terratestConfig *config.TerratestConfig) (*os.File, error) {
 	userDir, _ := rancher2.SetKeyPath(keypath.RKE2KeyPath, terratestConfig.PathToRepo, terraformConfig.Provider)
 
-	switch {
-	case terraformConfig.Provider == providers.AKS:
+	switch terraformConfig.Provider {
+	case providers.AKS:
 		aksScriptPath := filepath.Join(userDir, terratestConfig.PathToRepo, "/framework/set/resources/hosted/cluster/create-aks-cluster.sh")
 
 		aksScriptContent, err := os.ReadFile(aksScriptPath)
@@ -42,7 +42,7 @@ func CreateHostedCluster(file *os.File, newFile *hclwrite.File, rootBody *hclwri
 		encodedPUBFile := base64.StdEncoding.EncodeToString([]byte(aksPublicKey))
 
 		createAKSCluster(rootBody, terraformConfig, bastionPublicIP, aksScriptContent, encodedPUBFile)
-	case terraformConfig.Provider == providers.EKS:
+	case providers.EKS:
 		eksScriptPath := filepath.Join(userDir, terratestConfig.PathToRepo, "/framework/set/resources/hosted/cluster/create-eks-cluster.sh")
 
 		eksScriptContent, err := os.ReadFile(eksScriptPath)
@@ -51,7 +51,7 @@ func CreateHostedCluster(file *os.File, newFile *hclwrite.File, rootBody *hclwri
 		}
 
 		createEKSCluster(rootBody, terraformConfig, bastionPublicIP, eksScriptContent)
-	case terraformConfig.Provider == providers.GKE:
+	case providers.GKE:
 		gkeScriptPath := filepath.Join(userDir, terratestConfig.PathToRepo, "/framework/set/resources/hosted/cluster/create-gke-cluster.sh")
 
 		gkeScriptContent, err := os.ReadFile(gkeScriptPath)
@@ -77,10 +77,10 @@ func createAKSCluster(rootBody *hclwrite.Body, terraformConfig *config.Terraform
 	encodedPUBFile string) {
 	_, provisionerBlockBody := rke2.SSHNullResource(rootBody, terraformConfig, bastionPublicIP, hostedCluster)
 
-	command := "bash -c '/tmp/create-aks-cluster.sh " + terraformConfig.ResourcePrefix + " " + terraformConfig.AzureConfig.Location + " " +
+	command := "/tmp/create-aks-cluster.sh " + terraformConfig.ResourcePrefix + " " + terraformConfig.AzureConfig.Location + " " +
 		terraformConfig.AzureConfig.AKSNodeCount + " " + terraformConfig.AzureConfig.VMSize + " " + terraformConfig.AzureCredentials.ClientID + " " +
 		terraformConfig.AzureCredentials.ClientSecret + " " + terraformConfig.AzureCredentials.TenantID + " " + terraformConfig.AzureConfig.SSHUser + " " +
-		encodedPUBFile + "'"
+		encodedPUBFile
 
 	provisionerBlockBody.SetAttributeValue(general.Inline, cty.ListVal([]cty.Value{
 		cty.StringVal("printf '" + string(script) + "' > /tmp/create-aks-cluster.sh"),
@@ -93,8 +93,8 @@ func createAKSCluster(rootBody *hclwrite.Body, terraformConfig *config.Terraform
 func createEKSCluster(rootBody *hclwrite.Body, terraformConfig *config.TerraformConfig, bastionPublicIP string, script []byte) {
 	_, provisionerBlockBody := rke2.SSHNullResource(rootBody, terraformConfig, bastionPublicIP, hostedCluster)
 
-	command := "bash -c '/tmp/create-eks-cluster.sh " + terraformConfig.ResourcePrefix + " " + terraformConfig.AWSConfig.Region + " " +
-		terraformConfig.AWSCredentials.AWSAccessKey + " " + terraformConfig.AWSCredentials.AWSSecretKey + "'"
+	command := "/tmp/create-eks-cluster.sh " + terraformConfig.ResourcePrefix + " " + terraformConfig.AWSConfig.Region + " " +
+		terraformConfig.AWSCredentials.AWSAccessKey + " " + terraformConfig.AWSCredentials.AWSSecretKey
 
 	provisionerBlockBody.SetAttributeValue(general.Inline, cty.ListVal([]cty.Value{
 		cty.StringVal("printf '" + string(script) + "' > /tmp/create-eks-cluster.sh"),
@@ -108,9 +108,9 @@ func createGKECluster(rootBody *hclwrite.Body, terraformConfig *config.Terraform
 	encodedJson string) {
 	_, provisionerBlockBody := rke2.SSHNullResource(rootBody, terraformConfig, bastionPublicIP, hostedCluster)
 
-	command := "bash -c '/tmp/create-gke-cluster.sh " + terraformConfig.ResourcePrefix + " " + terraformConfig.GoogleConfig.Zone + " " +
+	command := "/tmp/create-gke-cluster.sh " + terraformConfig.ResourcePrefix + " " + terraformConfig.GoogleConfig.Zone + " " +
 		terraformConfig.GoogleConfig.MachineType + " " + terraformConfig.GoogleConfig.ProjectID + " " +
-		encodedJson + "'"
+		encodedJson
 
 	provisionerBlockBody.SetAttributeValue(general.Inline, cty.ListVal([]cty.Value{
 		cty.StringVal("printf '" + string(script) + "' > /tmp/create-gke-cluster.sh"),
