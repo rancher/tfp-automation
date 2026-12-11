@@ -51,8 +51,8 @@ require (
 	github.com/rancher/norman v0.10.2
 	github.com/rancher/rancher/pkg/apis v0.0.0
 	github.com/rancher/shepherd v0.0.0-20261210171947-e2c104457fce
-	github.com/rancher/tests v0.0.0-20261210205239-aaa515820f51
-	github.com/rancher/tests/actions v0.0.0-20261210205239-aaa515820f51
+	github.com/rancher/tests v0.0.0-20261211170034-3b45ac7ce0b3
+	github.com/rancher/tests/actions v0.0.0-20261211170034-3b45ac7ce0b3
 	github.com/sirupsen/logrus v1.10.2
 	github.com/stretchr/testify v1.12.1
 	github.com/zclconf/go-cty v1.20.0

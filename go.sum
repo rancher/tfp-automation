@@ -308,10 +308,10 @@ github.com/rancher/shepherd v0.0.0-20261210171947-e2c104457fce h1:OU+0hR89XzQkZZ
 github.com/rancher/shepherd v0.0.0-20261210171947-e2c104457fce/go.mod h1:S54q8JUoCw/2/dTg4kApfcXGKVM7zkILouNRjoUYLuA=
 github.com/rancher/system-upgrade-controller/pkg/apis v0.0.0-20260923180507-96eced818739 h1:iR2J3X7UWSWqeiItNZdttbUOAEAhU6WL2lgQkDqHGZE=
 github.com/rancher/system-upgrade-controller/pkg/apis v0.0.0-20260923180507-96eced818739/go.mod h1:MJXoUVCFtHZ2PY6FEMyGfbKDJM+GApsPwyGmGODu1bU=
-github.com/rancher/tests v0.0.0-20261210205239-aaa515820f51 h1:2YFE+9yw2t/pFBdqbeGbc2rKc6V4fp46WqKerGjdNOw=
-github.com/rancher/tests v0.0.0-20261210205239-aaa515820f51/go.mod h1:xoT7tgHKzXzTwjDEzRrpMqlHb/VLielNT+ha6iMBI7s=
-github.com/rancher/tests/actions v0.0.0-20261210205239-aaa515820f51 h1:bCVsVUVetY5x7dvXYhQ2+zTwq9d+znfvQP/jIaqF0U0=
-github.com/rancher/tests/actions v0.0.0-20261210205239-aaa515820f51/go.mod h1:85PdW6h5GfftvpLD0mjughSX/zyKeO2y2wuXAQlVSU8=
+github.com/rancher/tests v0.0.0-20261211170034-3b45ac7ce0b3 h1:g6490Rm2sngbzqrrJEThGctN4PcTc0OJIv1Xs6hmp4E=
+github.com/rancher/tests v0.0.0-20261211170034-3b45ac7ce0b3/go.mod h1:F69Ho5zgwqIbfvsfwHCOgqUEc4ePw+ZCVfuiCKb/sAs=
+github.com/rancher/tests/actions v0.0.0-20261211170034-3b45ac7ce0b3 h1:us8u/kvrRKyjCEKENvqPtrRDT1+RQp1vV4H5uCGVNfw=
+github.com/rancher/tests/actions v0.0.0-20261211170034-3b45ac7ce0b3/go.mod h1:ShsRPJfJlRXNitc3HZc2YLIivE2tvW+iLr4SCYAtCMI=
 github.com/rancher/wrangler v1.1.2 h1:oXbXo9k7y/H4drUpb4RM1c++vT9O3rpoNEfyusGykiU=
 github.com/rancher/wrangler v1.1.2/go.mod h1:2k9MyhlBdjcutcBGoOJSUAz0HgDAXnMjv81d3n/AaQc=
 github.com/rancher/wrangler/v3 v3.8.0 h1:t+tE6dquqD4VIc9PEm6SZMAt5VTuCqUyWWEWL2PzCO0=
