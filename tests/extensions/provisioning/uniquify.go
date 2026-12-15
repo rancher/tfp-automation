@@ -5,8 +5,15 @@ import (
 	"github.com/rancher/tfp-automation/config"
 )
 
+const uniqueSuffixLength = 3
+
+// UniquifyTerraform appends a short random suffix to the resource prefix.
 func UniquifyTerraform(terraformConfig *config.TerraformConfig) *config.TerraformConfig {
-	terraformConfig.ResourcePrefix = namegen.AppendRandomString(terraformConfig.ResourcePrefix)
+	if terraformConfig.ResourcePrefix == "" {
+		terraformConfig.ResourcePrefix = config.DefaultResourcePrefix
+	}
+
+	terraformConfig.ResourcePrefix = terraformConfig.ResourcePrefix + "-" + namegen.RandStringLower(uniqueSuffixLength)
 
 	return terraformConfig
 }

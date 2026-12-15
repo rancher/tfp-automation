@@ -2,6 +2,7 @@ package aws
 
 import (
 	"fmt"
+	"os"
 	"strings"
 
 	"github.com/hashicorp/hcl/v2/hclsyntax"
@@ -71,12 +72,17 @@ func CreateAWSInstances(rootBody *hclwrite.Body, terraformConfig *config.Terrafo
 	tagsBlock := configBlockBody.AppendNewBlock(general.Tags+" =", nil)
 	tagsBlockBody := tagsBlock.Body()
 
-	expression := fmt.Sprintf(`"%s`, terraformConfig.ResourcePrefix+"-"+hostnamePrefix+`"`)
+	expression := fmt.Sprintf(`"%s`, terraformConfig.ResourcePrefix+"-"+strings.TrimPrefix(hostnamePrefix, terraformConfig.ResourcePrefix+"_")+`"`)
 	tags := hclwrite.Tokens{
 		{Type: hclsyntax.TokenIdent, Bytes: []byte(expression)},
 	}
 
 	tagsBlockBody.SetAttributeRaw(aws.Name, tags)
+
+	// Instances created by a GitHub Actions job are tagged with the job's hostname prefix so the job can clean them up by tag.
+	if runID := os.Getenv("HOSTNAME_PREFIX"); runID != "" {
+		tagsBlockBody.SetAttributeValue("gha-run", cty.StringVal(runID))
+	}
 
 	configBlockBody.AppendNewline()
 

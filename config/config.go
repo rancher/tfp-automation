@@ -276,12 +276,19 @@ type TerratestConfig struct {
 }
 
 // LoadTFPConfigs loads the TFP configurations from the provided map
+// DefaultResourcePrefix is the resource prefix used when none is provided.
+const DefaultResourcePrefix = "auto"
+
 func LoadTFPConfigs(cattleConfig map[string]any) (*rancher.Config, *TerraformConfig, *TerratestConfig, *Standalone) {
 	rancherConfig := new(rancher.Config)
 	operations.LoadObjectFromMap(configs.Rancher, cattleConfig, rancherConfig)
 
 	terraformConfig := new(TerraformConfig)
 	operations.LoadObjectFromMap(TerraformConfigurationFileKey, cattleConfig, terraformConfig)
+
+	if terraformConfig.ResourcePrefix == "" {
+		terraformConfig.ResourcePrefix = DefaultResourcePrefix
+	}
 
 	terratestConfig := new(TerratestConfig)
 	operations.LoadObjectFromMap(TerratestConfigurationFileKey, cattleConfig, terratestConfig)
