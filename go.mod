@@ -38,7 +38,7 @@ replace (
 	k8s.io/pod-security-admission => k8s.io/pod-security-admission v0.37.3
 	k8s.io/sample-apiserver => k8s.io/sample-apiserver v0.37.3
 	sigs.k8s.io/cluster-api => sigs.k8s.io/cluster-api v1.14.4
-	sigs.k8s.io/cluster-api/api => sigs.k8s.io/cluster-api/api v1.14.5
+	sigs.k8s.io/cluster-api/api => sigs.k8s.io/cluster-api/api v1.15.0
 )
 
 require (
@@ -222,7 +222,7 @@ require (
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	howett.net/plist v1.0.1 // indirect
 	k8s.io/api v0.37.3 // indirect
-	k8s.io/apiextensions-apiserver v0.37.2 // indirect
+	k8s.io/apiextensions-apiserver v0.37.3 // indirect
 	k8s.io/apiserver v0.37.3 // indirect
 	k8s.io/cli-runtime v0.37.3 // indirect
 	k8s.io/client-go v12.0.0+incompatible // indirect
