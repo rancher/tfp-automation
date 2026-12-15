@@ -61,9 +61,12 @@ func CreateMainTF(t *testing.T, terraformOptions *terraform.Options, keyPath str
 	}
 
 	_, err = scripts.InitAndApplyE(t, terraformOptions)
-	if err != nil && *rancherConfig.Cleanup {
-		logrus.Infof("Error while creating resources. Cleaning up...")
-		cleanup.Cleanup(t, terraformOptions, keyPath)
+	if err != nil {
+		if *rancherConfig.Cleanup {
+			logrus.Infof("Error while creating resources. Cleaning up...")
+			cleanup.Cleanup(t, terraformOptions, keyPath)
+		}
+
 		return "", err
 	}
 
@@ -101,9 +104,12 @@ func CreateMainTF(t *testing.T, terraformOptions *terraform.Options, keyPath str
 	}
 
 	_, err = scripts.InitAndApplyE(t, terraformOptions)
-	if err != nil && *rancherConfig.Cleanup {
-		logrus.Infof("Error while creating local cluster. Cleaning up...")
-		cleanup.Cleanup(t, terraformOptions, keyPath)
+	if err != nil {
+		if *rancherConfig.Cleanup {
+			logrus.Infof("Error while creating local cluster. Cleaning up...")
+			cleanup.Cleanup(t, terraformOptions, keyPath)
+		}
+
 		return "", err
 	}
 
@@ -115,9 +121,12 @@ func CreateMainTF(t *testing.T, terraformOptions *terraform.Options, keyPath str
 	}
 
 	_, err = scripts.InitAndApplyE(t, terraformOptions)
-	if err != nil && *rancherConfig.Cleanup {
-		logrus.Infof("Error while creating Rancher server. Cleaning up...")
-		cleanup.Cleanup(t, terraformOptions, keyPath)
+	if err != nil {
+		if *rancherConfig.Cleanup {
+			logrus.Infof("Error while creating Rancher server. Cleaning up...")
+			cleanup.Cleanup(t, terraformOptions, keyPath)
+		}
+
 		return "", err
 	}
 

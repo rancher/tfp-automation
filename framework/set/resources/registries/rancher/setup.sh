@@ -114,7 +114,7 @@ setup_helm_repo() {
         helm repo add rancher-${REPO} ${RANCHER_CHART_REPO}${REPO}
     fi
 
-    kubectl create ns cattle-system
+    kubectl create ns cattle-system --dry-run=client -o yaml | kubectl apply -f -
 }
 
 docker_login() {
