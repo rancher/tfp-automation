@@ -2,6 +2,7 @@ package aws
 
 import (
 	"fmt"
+	"sort"
 	"strings"
 
 	"github.com/hashicorp/hcl/v2/hclsyntax"
@@ -77,6 +78,7 @@ func CreateAWSInstances(rootBody *hclwrite.Body, terraformConfig *config.Terrafo
 	}
 
 	tagsBlockBody.SetAttributeRaw(aws.Name, tags)
+	setResourceTags(tagsBlockBody, terraformConfig)
 
 	configBlockBody.AppendNewline()
 
@@ -140,6 +142,7 @@ func CreateAirgappedAWSInstances(rootBody *hclwrite.Body, terraformConfig *confi
 	}
 
 	tagsBlockBody.SetAttributeRaw(aws.Name, tags)
+	setResourceTags(tagsBlockBody, terraformConfig)
 
 	configBlockBody.AppendNewline()
 
@@ -204,6 +207,7 @@ func CreateCustomClusterAWSInstances(rootBody *hclwrite.Body, terraformConfig *c
 	}
 
 	tagsBlockBody.SetAttributeRaw(aws.Name, tags)
+	setResourceTags(tagsBlockBody, terraformConfig)
 
 	configBlockBody.AppendNewline()
 
@@ -235,4 +239,21 @@ func CreateCustomClusterAWSInstances(rootBody *hclwrite.Body, terraformConfig *c
 	provisionerBlockBody.SetAttributeValue(general.Inline, cty.ListVal([]cty.Value{
 		cty.StringVal("echo Connected!!!"),
 	}))
+}
+
+// setResourceTags sets the configured AWS tags directly on an instance. The provider default_tags also carry them, but tagging the
+// instance itself means its tags do not depend on which provider block the instance is created under.
+func setResourceTags(tagsBlockBody *hclwrite.Body, terraformConfig *config.TerraformConfig) {
+	keys := make([]string, 0, len(terraformConfig.AWSConfig.Tags))
+	for key := range terraformConfig.AWSConfig.Tags {
+		if hclsyntax.ValidIdentifier(key) && key != aws.Name {
+			keys = append(keys, key)
+		}
+	}
+
+	sort.Strings(keys)
+
+	for _, key := range keys {
+		tagsBlockBody.SetAttributeValue(key, cty.StringVal(terraformConfig.AWSConfig.Tags[key]))
+	}
 }

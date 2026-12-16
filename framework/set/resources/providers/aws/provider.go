@@ -33,7 +33,8 @@ func CreateAWSTerraformProviderBlock(tfBlockBody *hclwrite.Body) {
 	}))
 }
 
-// CreateAWSProviderBlock will set up the aws provider block.
+// CreateAWSProviderBlock will set up the aws provider block. The default tags are the configured AWS tags, or the CI job and build tags
+// when none are configured.
 func CreateAWSProviderBlock(rootBody *hclwrite.Body, terraformConfig *config.TerraformConfig) {
 	awsProvBlock := rootBody.AppendNewBlock(general.Provider, []string{aws.Aws})
 	awsProvBlockBody := awsProvBlock.Body()
@@ -41,8 +42,14 @@ func CreateAWSProviderBlock(rootBody *hclwrite.Body, terraformConfig *config.Ter
 	awsProvBlockBody.SetAttributeValue(aws.Region, cty.StringVal(terraformConfig.AWSConfig.Region))
 	awsProvBlockBody.SetAttributeValue(aws.AccessKey, cty.StringVal(terraformConfig.AWSCredentials.AWSAccessKey))
 	awsProvBlockBody.SetAttributeValue(aws.SecretKey, cty.StringVal(terraformConfig.AWSCredentials.AWSSecretKey))
-	if ciTags := aws.CITags(); len(ciTags) > 0 {
-		aws.SetDefaultTags(awsProvBlockBody, ciTags)
+
+	tags := terraformConfig.AWSConfig.Tags
+	if len(tags) == 0 {
+		tags = aws.CITags()
+	}
+
+	if len(tags) > 0 {
+		aws.SetDefaultTags(awsProvBlockBody, tags)
 	}
 }
 

@@ -250,6 +250,9 @@ func (t *TerraformConfig) RancherTerraformConfig() *TerraformConfig {
 
 	rancherTerraformConfig := *t
 	rancherTerraformConfig.AWSConfig = t.RancherConfig.AWSConfig
+	if len(rancherTerraformConfig.AWSConfig.Tags) == 0 {
+		rancherTerraformConfig.AWSConfig.Tags = t.AWSConfig.Tags
+	}
 
 	return &rancherTerraformConfig
 }

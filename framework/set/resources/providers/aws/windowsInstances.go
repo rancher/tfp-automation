@@ -70,6 +70,7 @@ func CreateWindowsAWSInstances(rootBody *hclwrite.Body, terraformConfig *config.
 	}
 
 	tagsBlockBody.SetAttributeRaw(aws.Name, tags)
+	setResourceTags(tagsBlockBody, terraformConfig)
 
 	configBlockBody.AppendNewline()
 
