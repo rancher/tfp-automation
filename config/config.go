@@ -202,6 +202,7 @@ type TerraformConfig struct {
 	AirgapBastion                       string                           `json:"airgapBastion,omitempty" yaml:"airgapBastion,omitempty"`
 	AuthProvider                        string                           `json:"authProvider,omitempty" yaml:"authProvider,omitempty"`
 	ResourcePrefix                      string                           `json:"resourcePrefix,omitempty" yaml:"resourcePrefix,omitempty"`
+	ResourceTags                        map[string]string                `json:"resourceTags,omitempty" yaml:"resourceTags,omitempty"`
 	CNI                                 string                           `json:"cni,omitempty" yaml:"cni,omitempty"`
 	ChartValues                         string                           `json:"chartValues,omitempty" yaml:"chartValues,omitempty"`
 	DataDirectories                     *DataDirectories                 `json:"dataDirectories,omitempty" yaml:"dataDirectories,omitempty"`

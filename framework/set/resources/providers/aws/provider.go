@@ -41,8 +41,16 @@ func CreateAWSProviderBlock(rootBody *hclwrite.Body, terraformConfig *config.Ter
 	awsProvBlockBody.SetAttributeValue(aws.Region, cty.StringVal(terraformConfig.AWSConfig.Region))
 	awsProvBlockBody.SetAttributeValue(aws.AccessKey, cty.StringVal(terraformConfig.AWSCredentials.AWSAccessKey))
 	awsProvBlockBody.SetAttributeValue(aws.SecretKey, cty.StringVal(terraformConfig.AWSCredentials.AWSSecretKey))
-	if ciTags := aws.CITags(); len(ciTags) > 0 {
-		aws.SetDefaultTags(awsProvBlockBody, ciTags)
+
+	// The configured resource tags are applied to every resource the provider creates, which lets a run find and clean up all of its
+	// resources by tag. They take precedence over the CI tags.
+	tags := aws.CITags()
+	for key, value := range terraformConfig.ResourceTags {
+		tags[key] = value
+	}
+
+	if len(tags) > 0 {
+		aws.SetDefaultTags(awsProvBlockBody, tags)
 	}
 }
 
