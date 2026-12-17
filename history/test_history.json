@@ -66,13 +66,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-24T12:06:36Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-11-24T12:06:36Z"
   },
@@ -82,13 +75,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-11-24T12:06:36Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-24T18:05:37Z"
   },
   {
     "date": "",
@@ -108,13 +94,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-25T00:11:20Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-11-25T00:11:20Z"
   },
@@ -124,13 +103,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-11-25T00:11:20Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-25T06:08:14Z"
   },
   {
     "date": "",
@@ -150,13 +122,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-25T12:06:30Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-11-25T12:06:30Z"
   },
@@ -166,13 +131,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-11-25T12:06:30Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-25T18:05:25Z"
   },
   {
     "date": "",
@@ -192,13 +150,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-26T00:11:14Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-11-26T00:11:14Z"
   },
@@ -208,13 +159,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-11-26T00:11:14Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-11-26T06:08:05Z"
   },
   {
     "date": "",
@@ -234,13 +178,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-01T12:09:01Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-01T12:09:01Z"
   },
@@ -250,13 +187,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-01T12:09:01Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-01T18:07:42Z"
   },
   {
     "date": "",
@@ -276,13 +206,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-02T00:13:42Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-02T00:13:42Z"
   },
@@ -292,13 +215,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-02T00:13:42Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-02T06:10:10Z"
   },
   {
     "date": "",
@@ -318,13 +234,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-02T12:08:37Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-02T12:08:37Z"
   },
@@ -334,13 +243,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-02T12:08:37Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-02T18:07:30Z"
   },
   {
     "date": "",
@@ -360,13 +262,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-03T00:15:54Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-03T00:15:54Z"
   },
@@ -376,13 +271,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-03T00:15:54Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-03T06:10:42Z"
   },
   {
     "date": "",
@@ -402,13 +290,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-08T12:06:23Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-08T12:06:23Z"
   },
@@ -418,13 +299,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-08T12:06:23Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-08T18:05:32Z"
   },
   {
     "date": "",
@@ -444,13 +318,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-09T00:10:59Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-09T00:10:59Z"
   },
@@ -460,13 +327,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-09T00:10:59Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-09T06:08:54Z"
   },
   {
     "date": "",
@@ -486,13 +346,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-09T12:07:21Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-09T12:07:21Z"
   },
@@ -502,13 +355,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-09T12:07:21Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-09T18:05:58Z"
   },
   {
     "date": "",
@@ -528,13 +374,6 @@
     "date": "",
     "status": "success",
     "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-10T00:13:10Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
     "job": "v2-16",
     "timestamp": "2026-12-10T00:13:10Z"
   },
@@ -544,13 +383,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-10T00:13:10Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-10T06:09:34Z"
   },
   {
     "date": "",
@@ -568,13 +400,6 @@
   },
   {
     "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-15T12:08:03Z"
-  },
-  {
-    "date": "",
     "status": "failure",
     "workflow": "day2-ops-rancher2",
     "job": "v2-16",
@@ -586,13 +411,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-15T12:08:03Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-15T18:06:42Z"
   },
   {
     "date": "",
@@ -610,13 +428,6 @@
   },
   {
     "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-16T00:11:42Z"
-  },
-  {
-    "date": "",
     "status": "failure",
     "workflow": "day2-ops-rancher2",
     "job": "v2-16",
@@ -628,13 +439,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-16T00:11:42Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-16T06:06:19Z"
   },
   {
     "date": "",
@@ -652,13 +456,6 @@
   },
   {
     "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-16T12:06:00Z"
-  },
-  {
-    "date": "",
     "status": "failure",
     "workflow": "day2-ops-rancher2",
     "job": "v2-16",
@@ -670,13 +467,6 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-16T12:06:00Z"
-  },
-  {
-    "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-16T18:05:03Z"
   },
   {
     "date": "",
@@ -694,13 +484,6 @@
   },
   {
     "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-17T00:09:41Z"
-  },
-  {
-    "date": "",
     "status": "failure",
     "workflow": "day2-ops-rancher2",
     "job": "v2-16",
@@ -715,13 +498,6 @@
   },
   {
     "date": "",
-    "status": "success",
-    "workflow": "day2-ops-rancher2",
-    "job": "v2-15",
-    "timestamp": "2026-12-17T06:07:13Z"
-  },
-  {
-    "date": "",
     "status": "failure",
     "workflow": "day2-ops-rancher2",
     "job": "v2-16",
@@ -733,5 +509,19 @@
     "workflow": "day2-ops-rancher2",
     "job": "v2-17",
     "timestamp": "2026-12-17T06:07:13Z"
+  },
+  {
+    "date": "",
+    "status": "failure",
+    "workflow": "day2-ops-rancher2",
+    "job": "v2-16",
+    "timestamp": "2026-12-17T12:05:06Z"
+  },
+  {
+    "date": "",
+    "status": "failure",
+    "workflow": "day2-ops-rancher2",
+    "job": "v2-17",
+    "timestamp": "2026-12-17T12:05:06Z"
   }
 ]
