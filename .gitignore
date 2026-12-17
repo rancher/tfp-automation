@@ -2,5 +2,4 @@
 *.tfstate*
 *.terraform/
 *.lock*
-modules/**/main.tf
 local.yaml
