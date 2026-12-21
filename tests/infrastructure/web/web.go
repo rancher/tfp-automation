@@ -24,16 +24,16 @@ import (
 )
 
 var setupClusterFuncs = map[string]func(*testing.T, string) error{
-	"airgap-rke2": clusters.CreateAirgappedRKE2Cluster,
-	"airgap-k3s":  clusters.CreateAirgappedK3SCluster,
-	"dual-rke2":   clusters.CreateDualStackRKE2Cluster,
-	"dual-k3s":    clusters.CreateDualStackK3SCluster,
-	"ipv6-rke2":   clusters.CreateIPv6RKE2Cluster,
-	"ipv6-k3s":    clusters.CreateIPv6K3SCluster,
-	"normal-rke2": clusters.CreateRKE2Cluster,
-	"normal-k3s":  clusters.CreateK3SCluster,
-	"proxy-rke2":  clusters.CreateProxyRKE2Cluster,
-	"proxy-k3s":   clusters.CreateProxyK3SCluster,
+	"airgap-rke2":   clusters.CreateAirgappedRKE2Cluster,
+	"airgap-k3s":    clusters.CreateAirgappedK3SCluster,
+	"dual-rke2":     clusters.CreateDualStackRKE2Cluster,
+	"dual-k3s":      clusters.CreateDualStackK3SCluster,
+	"ipv6-rke2":     clusters.CreateIPv6RKE2Cluster,
+	"ipv6-k3s":      clusters.CreateIPv6K3SCluster,
+	"standard-rke2": clusters.CreateRKE2Cluster,
+	"standard-k3s":  clusters.CreateK3SCluster,
+	"proxy-rke2":    clusters.CreateProxyRKE2Cluster,
+	"proxy-k3s":     clusters.CreateProxyK3SCluster,
 }
 
 var setupRancherFuncs = map[string]map[string]func(*testing.T, string) error{
@@ -59,7 +59,7 @@ var setupRancherFuncs = map[string]map[string]func(*testing.T, string) error{
 			return setupipv6.CreateIPv6Rancher(t, provider, cattleConfig)
 		},
 	},
-	"normal": {
+	"standard": {
 		"fresh": func(t *testing.T, provider string) error {
 			cattleConfig := shepherdConfig.LoadConfigFromFile(os.Getenv(shepherdConfig.ConfigEnvironmentKey))
 			return setupstandard.CreateRancher(t, provider, cattleConfig)
