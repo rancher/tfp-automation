@@ -105,8 +105,6 @@ terraform:
     upgradedRancherImage: ""                      # OPTIONAL - fill out if you are performing an upgrade
     upgradedRancherRepo: ""                       # OPTIONAL - fill out if you are performing an upgrade
     upgradedRancherTagVersion: ""                 # OPTIONAL - fill out if you are performing an upgrade
-    featureFlags:
-      turtles: ""                                 # REQUIRED - "true", "false", "toggledOn", or "toggledOff"
 ```
 
 Note: Depending on what `provider` is set to, only fill out the appropriate section. Before running locally, be sure to run the following commands:
@@ -192,8 +190,6 @@ terraform:
     rke2User: ""                                  # REQUIRED - fill with username of the instance created
     rancherAgentImage: ""                         # OPTIONAL - fill out only if you are using staging registry
     rke2Version: ""                               # REQUIRED - fill with desired RKE2 k8s value (i.e. v1.32.6)
-    featureFlags:
-      turtles: ""                                 # REQUIRED - "true", "false", "toggledOn", or "toggledOff"
 ```
 
 See the below examples on how to run in the CLI:
@@ -271,8 +267,6 @@ terraform:
     rke2User: ""                                  # REQUIRED - fill with username of the instance created
     rancherAgentImage: ""                         # OPTIONAL - fill out only if you are using staging registry
     rke2Version: ""                               # REQUIRED - fill with desired RKE2 k8s value (i.e. v1.32.6)
-    featureFlags:
-      turtles: ""                                 # REQUIRED - "true", "false", "toggledOn", or "toggledOff"
 ```
 
 See the below examples on how to run in the CLI:
@@ -490,8 +484,6 @@ terraform:
     rke2Group: ""                                 # REQUIRED - fill with group of the instance created
     rke2User: ""                                  # REQUIRED - fill with username of the instance created
     rke2Version: ""                               # REQUIRED - fill with desired RKE2 k8s value (i.e. v1.32.6)
-    featureFlags:
-      turtles: ""                                 # REQUIRED - "true", "false", "toggledOn", or "toggledOff"
   standaloneRegistry:
     assetsPath: ""                                # REQUIRED - ensure that you end with a trailing `/`
     registryName: ""                              # REQUIRED (authenticated registry only)
