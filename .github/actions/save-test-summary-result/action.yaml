@@ -1,6 +1,6 @@
 ---
-name: Save Weekly Summary Result
-description: Create and upload weekly summary test result artifact
+name: Save Test Summary Result
+description: Create and upload test summary result artifact
 inputs:
   rancher_version:
     description: Rancher version to include in the summary payload
