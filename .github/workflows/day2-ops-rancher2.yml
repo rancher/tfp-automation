@@ -359,10 +359,10 @@ jobs:
           job-status: ${{ steps.set-job-status.outputs.job_status }}
           slack-webhook-url: ${{ fromJSON(env.HB_SLACK_WEBHOOK_URL).value }}
 
-      - name: Save test result weekly summary
-        if: always() && github.event_name == 'schedule'
-        uses: ./.github/actions/save-weekly-summary-result
+      - name: Save test result summary
+        if: always() && github.ref == 'refs/heads/main'
+        uses: ./.github/actions/save-test-summary-result
         with:
-          rancher_version: ${{ env.RANCHER_VERSION  }}
+          rancher_version: ${{ env.RANCHER_VERSION }}
           workflow: day2-ops-rancher2
           job: v2-${{ matrix.version }}
