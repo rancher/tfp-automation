@@ -55,7 +55,7 @@ require (
 	github.com/rancher/tests/actions v0.0.0-20261211170034-3b45ac7ce0b3
 	github.com/sirupsen/logrus v1.10.2
 	github.com/stretchr/testify v1.12.1
-	github.com/zclconf/go-cty v1.20.0
+	github.com/zclconf/go-cty v1.20.1
 	golang.org/x/crypto v0.61.0
 	golang.org/x/text v0.45.0
 	gopkg.in/yaml.v3 v3.0.1
