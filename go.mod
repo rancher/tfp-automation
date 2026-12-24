@@ -11,32 +11,32 @@ replace (
 	github.com/rancher/rancher/pkg/apis => github.com/rancher/rancher/pkg/apis v0.0.0-20261113080752-fd05373f461d
 	github.com/rancher/rancher/pkg/client => github.com/rancher/rancher/pkg/client v0.0.0-20261113080752-fd05373f461d
 
-	k8s.io/api => k8s.io/api v0.37.4
-	k8s.io/apimachinery => k8s.io/apimachinery v0.37.4
-	k8s.io/apiserver => k8s.io/apiserver v0.37.4
-	k8s.io/client-go => k8s.io/client-go v0.37.4
-	k8s.io/cloud-provider => k8s.io/cloud-provider v0.37.4
-	k8s.io/component-base => k8s.io/component-base v0.37.4
-	k8s.io/component-helpers => k8s.io/component-helpers v0.37.4
-	k8s.io/controller-manager => k8s.io/controller-manager v0.37.4
-	k8s.io/cri-api => k8s.io/cri-api v0.37.4
-	k8s.io/cri-client => k8s.io/cri-client v0.37.4
-	k8s.io/csi-translation-lib => k8s.io/csi-translation-lib v0.37.4
-	k8s.io/dynamic-resource-allocation => k8s.io/dynamic-resource-allocation v0.37.4
-	k8s.io/endpointslice => k8s.io/endpointslice v0.37.4
-	k8s.io/externaljwt => k8s.io/externaljwt v0.37.4
-	k8s.io/kube-aggregator => k8s.io/kube-aggregator v0.37.4
-	k8s.io/kube-controller-manager => k8s.io/kube-controller-manager v0.37.4
+	k8s.io/api => k8s.io/api v0.38.0
+	k8s.io/apimachinery => k8s.io/apimachinery v0.38.0
+	k8s.io/apiserver => k8s.io/apiserver v0.38.0
+	k8s.io/client-go => k8s.io/client-go v0.38.0
+	k8s.io/cloud-provider => k8s.io/cloud-provider v0.38.0
+	k8s.io/component-base => k8s.io/component-base v0.38.0
+	k8s.io/component-helpers => k8s.io/component-helpers v0.38.0
+	k8s.io/controller-manager => k8s.io/controller-manager v0.38.0
+	k8s.io/cri-api => k8s.io/cri-api v0.38.0
+	k8s.io/cri-client => k8s.io/cri-client v0.38.0
+	k8s.io/csi-translation-lib => k8s.io/csi-translation-lib v0.38.0
+	k8s.io/dynamic-resource-allocation => k8s.io/dynamic-resource-allocation v0.38.0
+	k8s.io/endpointslice => k8s.io/endpointslice v0.38.0
+	k8s.io/externaljwt => k8s.io/externaljwt v0.38.0
+	k8s.io/kube-aggregator => k8s.io/kube-aggregator v0.38.0
+	k8s.io/kube-controller-manager => k8s.io/kube-controller-manager v0.38.0
 	k8s.io/kube-openapi => k8s.io/kube-openapi v0.0.0-20260317180543-43fb72c5454a
-	k8s.io/kube-proxy => k8s.io/kube-proxy v0.37.4
-	k8s.io/kube-scheduler => k8s.io/kube-scheduler v0.37.4
-	k8s.io/kubectl => k8s.io/kubectl v0.37.4
-	k8s.io/kubelet => k8s.io/kubelet v0.37.4
+	k8s.io/kube-proxy => k8s.io/kube-proxy v0.38.0
+	k8s.io/kube-scheduler => k8s.io/kube-scheduler v0.38.0
+	k8s.io/kubectl => k8s.io/kubectl v0.38.0
+	k8s.io/kubelet => k8s.io/kubelet v0.38.0
 	k8s.io/legacy-cloud-providers => k8s.io/legacy-cloud-providers v0.34.1
-	k8s.io/metrics => k8s.io/metrics v0.37.4
-	k8s.io/mount-utils => k8s.io/mount-utils v0.37.4
-	k8s.io/pod-security-admission => k8s.io/pod-security-admission v0.37.4
-	k8s.io/sample-apiserver => k8s.io/sample-apiserver v0.37.4
+	k8s.io/metrics => k8s.io/metrics v0.38.0
+	k8s.io/mount-utils => k8s.io/mount-utils v0.38.0
+	k8s.io/pod-security-admission => k8s.io/pod-security-admission v0.38.0
+	k8s.io/sample-apiserver => k8s.io/sample-apiserver v0.38.0
 	sigs.k8s.io/cluster-api => sigs.k8s.io/cluster-api v1.14.4
 	sigs.k8s.io/cluster-api/api => sigs.k8s.io/cluster-api/api v1.15.0
 )
@@ -59,7 +59,7 @@ require (
 	golang.org/x/crypto v0.61.0
 	golang.org/x/text v0.45.0
 	gopkg.in/yaml.v3 v3.0.1
-	k8s.io/apimachinery v0.37.4
+	k8s.io/apimachinery v0.38.0
 )
 
 require (
@@ -92,7 +92,7 @@ require (
 	github.com/blang/semver/v4 v4.0.0 // indirect
 	github.com/c9s/goprocinfo v0.0.0-20210130143923-c95fcf8c64a8 // indirect
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect
-	github.com/chai2010/gettext-go v1.0.2 // indirect
+	github.com/chai2010/gettext-go v1.0.3 // indirect
 	github.com/cockroachdb/errors v1.13.0 // indirect
 	github.com/cockroachdb/logtags v0.0.0-20230118201751-21c54148d20b // indirect
 	github.com/cockroachdb/redact v1.1.5 // indirect
@@ -102,30 +102,30 @@ require (
 	github.com/distatus/battery v0.11.0 // indirect
 	github.com/dolthub/maphash v0.1.0 // indirect
 	github.com/ebitengine/purego v0.9.1 // indirect
-	github.com/emicklei/go-restful/v3 v3.13.0 // indirect
+	github.com/emicklei/go-restful/v3 v3.14.0 // indirect
 	github.com/evanphx/json-patch v5.9.11+incompatible // indirect
 	github.com/exponent-io/jsonpath v0.0.0-20210407135951-1de76d718b3f // indirect
 	github.com/fatih/camelcase v1.0.0 // indirect
 	github.com/felixge/httpsnoop v1.1.0 // indirect
-	github.com/fxamacker/cbor/v2 v2.9.3 // indirect
+	github.com/fxamacker/cbor/v2 v2.9.4 // indirect
 	github.com/getsentry/sentry-go v0.46.0 // indirect
 	github.com/gliderlabs/ssh v0.3.8 // indirect
 	github.com/go-errors/errors v1.5.1 // indirect
 	github.com/go-logr/logr v1.4.4 // indirect
 	github.com/go-ole/go-ole v1.3.0 // indirect
-	github.com/go-openapi/jsonpointer v1.0.0 // indirect
-	github.com/go-openapi/jsonreference v1.0.0 // indirect
+	github.com/go-openapi/jsonpointer v1.0.2 // indirect
+	github.com/go-openapi/jsonreference v1.0.2 // indirect
 	github.com/go-openapi/swag v0.28.0 // indirect
 	github.com/go-openapi/swag/cmdutils v0.28.0 // indirect
-	github.com/go-openapi/swag/conv v0.28.0 // indirect
+	github.com/go-openapi/swag/conv v0.29.2 // indirect
 	github.com/go-openapi/swag/fileutils v0.28.0 // indirect
-	github.com/go-openapi/swag/jsonutils v0.28.0 // indirect
+	github.com/go-openapi/swag/jsonutils v0.29.2 // indirect
 	github.com/go-openapi/swag/loading v0.28.0 // indirect
 	github.com/go-openapi/swag/mangling v0.28.0 // indirect
 	github.com/go-openapi/swag/netutils v0.28.0 // indirect
-	github.com/go-openapi/swag/pools v0.28.0 // indirect
+	github.com/go-openapi/swag/pools v0.29.2 // indirect
 	github.com/go-openapi/swag/stringutils v0.28.0 // indirect
-	github.com/go-openapi/swag/typeutils v0.28.0 // indirect
+	github.com/go-openapi/swag/typeutils v0.29.2 // indirect
 	github.com/go-openapi/swag/yamlutils v0.28.0 // indirect
 	github.com/godbus/dbus/v5 v5.2.2 // indirect
 	github.com/gogo/protobuf v1.3.2 // indirect
@@ -146,7 +146,6 @@ require (
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/jinzhu/copier v0.4.0 // indirect
 	github.com/jmespath/go-jmespath v0.4.0 // indirect
-	github.com/json-iterator/go v1.1.12 // indirect
 	github.com/klauspost/compress v1.20.2 // indirect
 	github.com/kr/fs v0.1.0 // indirect
 	github.com/kr/pretty v0.3.1 // indirect
@@ -165,11 +164,10 @@ require (
 	github.com/mitchellh/go-wordwrap v1.0.1 // indirect
 	github.com/moby/spdystream v0.5.1 // indirect
 	github.com/moby/term v0.5.2 // indirect
-	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
-	github.com/modern-go/reflect2 v1.0.3-0.20250322232337-35a7c28c31ee // indirect
 	github.com/monochromegane/go-gitignore v0.0.0-20200626010858-205db1a8cc00 // indirect
 	github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 // indirect
-	github.com/peterbourgon/diskv v2.0.1+incompatible // indirect
+	github.com/pandatix/go-abnf v0.5.5 // indirect
+	github.com/peterbourgon/diskv/v3 v3.0.1 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/pkg/sftp v1.13.13 // indirect
 	github.com/pmezard/go-difflib v1.0.1-0.20181226105442-5d4384ee4fb2 // indirect
@@ -177,7 +175,7 @@ require (
 	github.com/prometheus-operator/prometheus-operator/pkg/apis/monitoring v0.95.1 // indirect
 	github.com/prometheus/client_golang v1.25.0 // indirect
 	github.com/prometheus/client_model v0.6.3 // indirect
-	github.com/prometheus/common v0.72.0 // indirect
+	github.com/prometheus/common v0.73.1 // indirect
 	github.com/prometheus/procfs v0.22.0 // indirect
 	github.com/rancher/aks-operator v1.16.0-rc.7 // indirect
 	github.com/rancher/ali-operator v1.16.0-rc.3 // indirect
@@ -206,7 +204,7 @@ require (
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
 	go.yaml.in/yaml/v3 v3.0.6 // indirect
-	golang.org/x/exp v0.0.0-20260410095643-746e56fc9e2f // indirect
+	golang.org/x/exp v0.0.0-20261113113407-e3970619a1a4 // indirect
 	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/net v0.64.0 // indirect
 	golang.org/x/oauth2 v0.38.0 // indirect
@@ -221,25 +219,26 @@ require (
 	gopkg.in/validator.v2 v2.0.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	howett.net/plist v1.0.1 // indirect
-	k8s.io/api v0.37.4 // indirect
+	k8s.io/api v0.38.0 // indirect
 	k8s.io/apiextensions-apiserver v0.37.3 // indirect
-	k8s.io/apiserver v0.37.4 // indirect
-	k8s.io/cli-runtime v0.37.4 // indirect
+	k8s.io/apiserver v0.38.0 // indirect
+	k8s.io/cli-runtime v0.38.0 // indirect
 	k8s.io/client-go v12.0.0+incompatible // indirect
-	k8s.io/component-base v0.37.4 // indirect
-	k8s.io/component-helpers v0.37.4 // indirect
+	k8s.io/component-base v0.38.0 // indirect
+	k8s.io/component-helpers v0.38.0 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
 	k8s.io/kube-aggregator v0.37.2 // indirect
 	k8s.io/kube-openapi v0.31.5 // indirect
 	k8s.io/kubectl v0.37.2 // indirect
-	k8s.io/streaming v0.37.4 // indirect
+	k8s.io/streaming v0.38.0 // indirect
 	k8s.io/utils v0.0.0-20261023123148-ca04ba58ecab // indirect
 	sigs.k8s.io/cli-utils v0.37.2 // indirect
 	sigs.k8s.io/cluster-api/api v1.14.4 // indirect
 	sigs.k8s.io/json v0.0.0-20250730193827-2d320260d730 // indirect
-	sigs.k8s.io/kustomize/api v0.21.1 // indirect
-	sigs.k8s.io/kustomize/kyaml v0.21.2 // indirect
+	sigs.k8s.io/kustomize/api v0.21.3 // indirect
+	sigs.k8s.io/kustomize/kyaml v0.21.3 // indirect
 	sigs.k8s.io/randfill v1.0.0 // indirect
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
+	sigs.k8s.io/structured-merge-diff/v7 v7.0.1 // indirect
 	sigs.k8s.io/yaml v1.6.0 // indirect
 )
