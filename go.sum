@@ -282,8 +282,8 @@ github.com/prometheus/common v0.72.0 h1:tAYsE+sPJxIncDAobm4H5aQjmox9ZxEIIqPbiffa
 github.com/prometheus/common v0.72.0/go.mod h1:77NWqAQ2tXT7BIK40qjJdw5Acrsrg1TlHAnsQi3i6mk=
 github.com/prometheus/procfs v0.22.0 h1:6q9+/JL9IKAPbCmBrv9n5O5Ty3NKnciV5X7YGw0oics=
 github.com/prometheus/procfs v0.22.0/go.mod h1:CvmFr/GVhIjIvWJZW3tgkODBQMRIf0EyWMQLHCHab58=
-github.com/qase-tms/qase-go/qase-api-client v1.2.14 h1:Xomr0Z/q+Fjj2YRWoHGQaWLixmwrlI5AVyQbnV96exw=
-github.com/qase-tms/qase-go/qase-api-client v1.2.14/go.mod h1:Za2AZQxuqkyc09vqHSlnceLjc40zFAAXMwhPPAMptMo=
+github.com/qase-tms/qase-go/qase-api-client v1.2.15 h1:yD0qukJ0wuNu8Yq/KgaDsemGrOzaq8/T8ebR2bsmb9c=
+github.com/qase-tms/qase-go/qase-api-client v1.2.15/go.mod h1:Za2AZQxuqkyc09vqHSlnceLjc40zFAAXMwhPPAMptMo=
 github.com/rancher/aks-operator v1.16.0-rc.7 h1:h6r9IK4Fw/YSZ3x9sPMmNMbFSmwYLVG1DZ9j9+GwJNs=
 github.com/rancher/aks-operator v1.16.0-rc.7/go.mod h1:Q34v5QzN9lGMZbI6RXE7WfMO7IKpf0rf+Zn8rn1Akf0=
 github.com/rancher/ali-operator v1.16.0-rc.3 h1:urr48sqec36QZBZi9UTjZphGSj3pznNuFsX13UtaKsw=

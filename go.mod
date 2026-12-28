@@ -47,7 +47,7 @@ require (
 	github.com/gruntwork-io/terratest v1.0.1
 	github.com/hashicorp/hcl/v2 v2.25.0
 	github.com/pkg/browser v0.0.0-20240102092130-5ac0b6a4141c
-	github.com/qase-tms/qase-go/qase-api-client v1.2.14
+	github.com/qase-tms/qase-go/qase-api-client v1.2.15
 	github.com/rancher/norman v0.10.2
 	github.com/rancher/rancher/pkg/apis v0.0.0
 	github.com/rancher/shepherd v0.0.0-20261210171947-e2c104457fce
